@@ -1,6 +1,12 @@
 require('dotenv').config({path:'./config.env'});
+const cors = require('cors');
 const express = require('express');
 const app = express();
+app.use(cors({
+  origin: "http://localhost:5173",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 const OwnerRouter = require('./ROUTES/OwnerRoutes');
 const CustomerRouter = require('./ROUTES/CustomerRoutes');
 const CreditRouter = require('./ROUTES/CreditRouter');

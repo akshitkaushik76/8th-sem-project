@@ -83,7 +83,7 @@ exports.createCredits = async(req,res,next)=>{
       const BuisnessCode = req.params.BuisnessCode
       const {phoneNumber,productCode,quantity} = req.body;
       console.log(req.body);
-      const product_data = await Products.findOne({productcode:productCode});
+      const product_data = await Products.findOne({productcode:productCode,BuisnessCode:BuisnessCode});
       if(!product_data) {
         return res.status(404).json({
           status:'failure',
@@ -392,7 +392,7 @@ exports.getCreditinfo = async(req,res,next)=>{
 }
 exports.getAllCredit = async(req,res,next)=>{
   try{
-    const phoneNumber = req.body.phoneNumber;
+    const phoneNumber = req.query.phoneNumber;
     const OrganisationCode = req.params.OrganisationCode;
     const BuisnessCode = req.params.BuisnessCode;
     const creditinfo = await CreditSchema.find({phoneNumber,OrganisationCode,BuisnessCode});

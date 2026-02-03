@@ -70,7 +70,7 @@ exports.findProfitperday = async(req,res,next)=>{
     try{
         const BuisnessCode = req.params.BuisnessCode;
         const OrganisationCode = req.params.OrganisationCode;
-        const date = req.body.date;
+        const date = req.query.date;
         const result = await Sales.find({date:date,BuisnessCode:BuisnessCode,OrganisationCode:OrganisationCode});
         if( !result || result.length == 0) {
             return res.status(404).json({
@@ -92,4 +92,25 @@ exports.findProfitperday = async(req,res,next)=>{
         })
     }
 }
-
+exports.getSalesofBusiness = async(req,res,next)=>{
+    try{
+        const BuisnessCode = req.params.BuisnessCode;
+        const date  = req.query.date;
+        const result = await Sales.find({BuisnessCode,date});
+        if(!result) {
+            return res.status(404).json({
+                status:'failure',
+                message:'sales results not found for the date'
+            })
+        }
+        res.status(201).json({
+            status:'success',
+            result
+        })
+    } catch(error) {
+        res.status(500).json({
+            status:'failure',
+            error:error.message
+        })
+    }
+}

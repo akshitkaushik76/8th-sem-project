@@ -229,6 +229,7 @@ exports.loginpayload = async(req,res,next)=>{
         console.log(buisnesses);
        
         const BuisnessList = buisnesses.map(b=>b.CreationCode);
+        console.log(BuisnessList)
         res.status(200).json({
             status:'success',
             Name:name,            
@@ -243,6 +244,7 @@ exports.loginpayload = async(req,res,next)=>{
         })
     }
 }
+
 exports.findBuisnessAnalytics = async(req,res,next)=>{
     try{
         const OrganisationCode = req.params.OrganisationCode;
@@ -252,6 +254,7 @@ exports.findBuisnessAnalytics = async(req,res,next)=>{
         console.log(CreditCount);
         const product = await Products.find({BuisnessCode});
         const productCode = product.map(p=>p.productcode);
+        console.log(product)
         res.status(200).json({
             status:'success',
             TotalCreditTransactions:CreditCount,
